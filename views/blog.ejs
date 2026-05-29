@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>Blog</title>
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+
+        <div class="container mt-4">
+            <h1>
+                <%= blog.title %>
+            </h1>
+            <% if (blog.coverImage) { %>
+                <img src="<%= blog.coverImage %>" class="img-fluid mb-4" alt="Blog Cover Image">
+                <% } else { %>
+                    <img src="/default-cover.jpg" class="img-fluid mb-4" alt="Default Cover Image">
+                    <% } %>
+                        <p>
+                            <%= blog.body %>
+                        </p>
+        </div>
+        <div class="container mt-4 d-flex align-items-center">
+            <img src="<%= blog.createdBy?.profilePic || '/images/profile-user.svg' %>" class="rounded-circle" width="50"
+                height="50" alt="Profile Picture">
+            <div class="ms-3">
+                <h5 class="mb-0">
+                    <%= blog.createdBy?.name %>
+                </h5>
+                <small class="text-muted">
+                    <%= blog.createdBy?.email %>
+                </small>
+            </div>
+        </div>
+        <div class="container mt-4">
+            <h3>Comments{<%= comments.length %>}</h3>
+            <% if (locals.user) { %>
+            <form id='commentForm' method='POST' action='/blog/comment/<%= blog._id %>'>
+                <input type='text' name='content' placeholder='Add a comment' class='form-control mb-2' id='commentInput'>
+                <button class='btn btn-primary mb-4' id='addCommentBtn'>Add Comment</button>
+                </form> 
+                <% } else { %>
+                    <p>
+                        Please <a href="/login">login</a> to add a comment.
+                    </p>
+                <% } %>
+            <% comments.forEach(comment=> { %>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <img src="<%= comment.commentedBy?.profilePic || '/images/profile-user.svg' %>" class="rounded-circle" width="40"
+                            height="40" alt="Profile Picture">
+                        <p class="card-text">
+                            <%= comment.content %>
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Commented by:
+                                <%= comment.commentedBy?.name %>
+                            </small>
+                        </p>
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+
+        <%- include('partials/script') %>
+</body>
+
+</html>
